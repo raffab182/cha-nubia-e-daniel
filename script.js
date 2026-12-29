@@ -668,6 +668,7 @@
     if (isPreview) showAdminPreviewBar();
 
     const filtersEl = $("#gift-filters");
+    const categorySelectEl = $("#gift-category-select");
     const gridEl = $("#gifts-grid");
     const emptyEl = $("#gifts-empty");
     const searchEl = $("#gift-search");
@@ -692,6 +693,21 @@
 
     const categories = ["Todos", ...new Set(gifts.map((g) => g.categoria).filter(Boolean))];
 
+    function setCategory(cat) {
+      activeCategory = cat;
+      if (filtersEl) {
+        $$(".filter-pill", filtersEl).forEach((p) => {
+          const isAct = p.dataset.category === cat;
+          p.classList.toggle("active", isAct);
+          p.setAttribute("aria-selected", String(isAct));
+        });
+      }
+      if (categorySelectEl && categorySelectEl.value !== cat) {
+        categorySelectEl.value = cat;
+      }
+      renderGifts();
+    }
+
     if (filtersEl) {
       filtersEl.innerHTML = categories
         .map((cat, i) => {
@@ -703,13 +719,21 @@
       filtersEl.addEventListener("click", (e) => {
         const pill = e.target.closest(".filter-pill");
         if (!pill) return;
-        activeCategory = pill.dataset.category;
-        $$(".filter-pill", filtersEl).forEach((p) => {
-          const isAct = p === pill;
-          p.classList.toggle("active", isAct);
-          p.setAttribute("aria-selected", String(isAct));
-        });
-        renderGifts();
+        setCategory(pill.dataset.category);
+      });
+    }
+
+    if (categorySelectEl) {
+      categorySelectEl.innerHTML = categories
+        .map((cat) => {
+          const count = cat === "Todos" ? gifts.length : gifts.filter((g) => g.categoria === cat).length;
+          const label = cat === "Todos" ? `Todas (${count})` : `${cat} (${count})`;
+          return `<option value="${escapeHtml(cat)}">${escapeHtml(label)}</option>`;
+        })
+        .join("");
+
+      categorySelectEl.addEventListener("change", () => {
+        setCategory(categorySelectEl.value);
       });
     }
 
@@ -722,15 +746,9 @@
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        activeCategory = "Todos";
         searchTerm = "";
         if (searchEl) searchEl.value = "";
-        $$(".filter-pill").forEach((p) => {
-          const isAll = p.dataset.category === "Todos";
-          p.classList.toggle("active", isAll);
-          p.setAttribute("aria-selected", String(isAll));
-        });
-        renderGifts();
+        setCategory("Todos");
       });
     }
 

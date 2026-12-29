@@ -461,14 +461,21 @@
         <div class="gifts-controls">
           <div class="filter-pills" id="gift-filters" role="tablist" aria-label="Filtrar presentes por categoria"></div>
 
-          <label class="search-field">
-            <span class="sr-only">Procurar presente pelo nome</span>
-            <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="9" cy="9" r="5.8"/>
-              <path d="M13.5 13.5L17 17" stroke-linecap="round"/>
-            </svg>
-            <input type="search" id="gift-search" placeholder="Procurar um presente pelo nome..." autocomplete="off" />
-          </label>
+          <div class="gifts-toolbar-mobile">
+            <label class="select-field">
+              <span class="sr-only">Escolher categoria</span>
+              <select id="gift-category-select" aria-label="Filtrar por categoria"></select>
+            </label>
+
+            <label class="search-field">
+              <span class="sr-only">Procurar presente pelo nome</span>
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.8"/>
+                <path d="M13.5 13.5L17 17" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="gift-search" placeholder="Buscar presente..." autocomplete="off" />
+            </label>
+          </div>
         </div>
 
         <div class="gifts-grid" id="gifts-grid"></div>
