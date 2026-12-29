@@ -600,7 +600,7 @@ window.CONVITE_CONFIG = {
       "descricao": "Cesto organizador grande em bambu com tampa e capacidade de 72 litros.",
       "valorSugerido": 57.76,
       "linkLoja": "https://br.shp.ee/AiTZy2TJ",
-      "imagem": "",
+      "imagem": "assets/images/presentes/cesto-roupa-suja-bambu-72l.jpg",
       "reservado": false
     },
     {
@@ -611,7 +611,7 @@ window.CONVITE_CONFIG = {
       "descricao": "Tapetes de banheiro 40×60cm macios em microfibra com base antiderrapante.",
       "valorSugerido": 14.5,
       "linkLoja": "https://br.shp.ee/wwLUcWuc",
-      "imagem": "",
+      "imagem": "assets/images/presentes/kit-tapetes-banheiro-microfibra-antiderrapante.jpg",
       "reservado": false
     },
     {
