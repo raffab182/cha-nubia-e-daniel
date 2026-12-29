@@ -74,7 +74,7 @@ window.CONVITE_CONFIG = {
   // Veja o código pronto em docs/google-apps-script.gs.
   // Obs.: "Mimos & Cotas" continuam sempre livres (Pix), apenas produtos físicos saem da lista.
   reservas: {
-    scriptUrl: "",
+    scriptUrl: "https://script.google.com/macros/s/AKfycbzN69pX4bCinMZDEiTd5ELFNS393P7695hYmjzE_KUeCDGxRYLfmJl19qA4b1fN8gW6/exec",
     ocultarReservados: true,
   },
 
