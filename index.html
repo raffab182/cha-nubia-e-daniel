@@ -39,7 +39,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo do convite</a>
@@ -454,7 +454,7 @@
           <span class="section-eyebrow">Sugestões com carinho</span>
           <h2 class="section-title">Lista de Presentes</h2>
           <p class="section-lead">
-            Sua presença já enche nossa casa de alegria! Se quiser nos presentear, reunimos algumas ideias abaixo. É só tocar em <strong>"Quero dar este presente"</strong> no item que gostar.
+            Sua presença já enche nossa casa de alegria! Se quiser nos presentear, toque em <strong>"Reservar"</strong> no produto escolhido (ele sai da lista para ninguém comprar repetido) ou escolha um <strong>Mimo via Pix</strong>.
           </p>
         </div>
 
@@ -473,7 +473,7 @@
                 <circle cx="9" cy="9" r="5.8"/>
                 <path d="M13.5 13.5L17 17" stroke-linecap="round"/>
               </svg>
-              <input type="search" id="gift-search" placeholder="Buscar presente..." autocomplete="off" />
+              <input type="search" id="gift-search" placeholder="Buscar..." autocomplete="off" />
             </label>
           </div>
         </div>
@@ -813,13 +813,13 @@
             type="text"
             id="gift-guest-name"
             class="form-input gift-reserve-input"
-            placeholder="Exemplo: Tia Maria ou João Silva"
+            placeholder="Seu nome (ex.: Tia Maria)"
             autocomplete="name"
             required
           />
           <span class="field-error" id="gift-reserve-error" hidden></span>
           <button type="submit" class="btn btn-whatsapp" id="gift-reserve-submit">
-            ✓ Confirmar: vou dar este presente!
+            ✓ Confirmar reserva
           </button>
           <p class="gift-reserve-hint">
             Ao confirmar, este produto sai da lista para ninguém comprar repetido.
@@ -884,8 +884,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Scripts -->
-  <script src="config.js"></script>
-  <script src="assets/js/pix-qr.js"></script>
-  <script src="script.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="assets/js/pix-qr.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

@@ -2811,11 +2811,35 @@ textarea.form-input {
 
   /* Modal & Lightbox no celular */
   .modal-panel {
-    padding: 3.1rem 1.25rem 1.4rem;
+    padding: 3.5rem 1.15rem 1.25rem;
+  }
+
+  .gift-modal-photo-wrap {
+    max-height: 124px;
+    margin-bottom: 0.6rem;
+  }
+
+  .gift-modal-photo-wrap img {
+    height: 110px;
   }
 
   .gift-modal-title {
-    font-size: 1.55rem;
+    font-size: 1.4rem;
+  }
+
+  .gift-modal-desc {
+    font-size: 0.88rem;
+    margin-top: 0.4rem;
+  }
+
+  .gift-modal-price {
+    margin: 0.5rem 0 0.85rem;
+    font-size: 0.94rem;
+  }
+
+  .gift-reserve-box {
+    padding: 0.85rem 0.9rem;
+    margin-bottom: 0.85rem;
   }
 
   .lightbox-controls {

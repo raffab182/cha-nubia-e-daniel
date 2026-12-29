@@ -886,7 +886,7 @@
                           : ""
                       }
                       <button type="button" class="btn ${hasLink ? "btn-primary" : "btn-outline"}" data-gift-id="${escapeHtml(item.id)}">
-                        Quero dar este
+                        ${isUnlimitedGift(item) ? "Dar este mimo" : "Reservar"}
                       </button>
                     </div>`
               }
@@ -938,7 +938,7 @@
         }
         if (reserveSubmit) {
           reserveSubmit.disabled = false;
-          reserveSubmit.textContent = "✓ Confirmar: vou dar este presente!";
+          reserveSubmit.textContent = "✓ Confirmar reserva";
         }
       }
 
@@ -1069,7 +1069,7 @@
           }
           if (reserveSubmit) {
             reserveSubmit.disabled = false;
-            reserveSubmit.textContent = "✓ Confirmar: vou dar este presente!";
+            reserveSubmit.textContent = "✓ Confirmar reserva";
           }
         }
       });
