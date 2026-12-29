@@ -1,5 +1,126 @@
 [
   {
+    "id": "aparelho-jantar-20-pecas-tramontina-mare",
+    "nome": "Aparelho de Jantar 20 Peças Tramontina Porcelana",
+    "categoria": "Mesa Posta",
+    "icone": "utensils",
+    "descricao": "Jogo de jantar redondo Tramontina Mare em porcelana branco e marrom (20 peças).",
+    "valorSugerido": 256.9,
+    "linkLoja": "https://br.shp.ee/DrqQ8FhZ",
+    "imagem": "assets/images/presentes/aparelho-jantar-20-pecas-tramontina-mare.jpg",
+    "reservado": false
+  },
+  {
+    "id": "assadeiras-marinex-tampa-vermelha-6-pecas",
+    "nome": "Conjunto de Assadeiras de Vidro Marinex (6 peças)",
+    "categoria": "Cozinha",
+    "icone": "jar",
+    "descricao": "Conjunto de assadeiras em vidro Marinex com tampas vermelhas (6 peças).",
+    "valorSugerido": 156.1,
+    "linkLoja": "https://br.shp.ee/n8Y4sS5e",
+    "imagem": "assets/images/presentes/assadeiras-marinex-tampa-vermelha-6-pecas.jpg",
+    "reservado": false
+  },
+  {
+    "id": "chaleira-eletrica-onistek-vidro-inox-18l",
+    "nome": "Chaleira Elétrica Vidro e Aço Inox Onistek 1,8L",
+    "categoria": "Eletrodomésticos",
+    "icone": "kettle",
+    "descricao": "Chaleira jarra elétrica 1,8L disponível em vidro transparente ou inox (110V e 220V).",
+    "valorSugerido": 59.9,
+    "linkLoja": "https://br.shp.ee/34W9iibL",
+    "imagem": "assets/images/presentes/chaleira-eletrica-onistek-vidro-inox-18l.jpg",
+    "reservado": false
+  },
+  {
+    "id": "sanduicheira-eletrica-cadence-click-750w",
+    "nome": "Sanduicheira Elétrica Cadence Click 750W Preta",
+    "categoria": "Eletrodomésticos",
+    "icone": "coffee",
+    "descricao": "Sanduicheira elétrica Cadence Click SAN400 750W na cor preta (110V e 220V).",
+    "valorSugerido": 99.9,
+    "linkLoja": "https://br.shp.ee/3M6NQHir",
+    "imagem": "assets/images/presentes/sanduicheira-eletrica-cadence-click-750w.jpg",
+    "reservado": false
+  },
+  {
+    "id": "mixer-3-em-1-electrolux-preto-400w",
+    "nome": "Mixer 3 em 1 Electrolux Preto 400W (EIB10)",
+    "categoria": "Eletrodomésticos",
+    "icone": "sparkle",
+    "descricao": "Mixer 3 em 1 Electrolux preto 400W com tecnologia TruFlow (127V e 220V).",
+    "valorSugerido": 189.9,
+    "linkLoja": "https://br.shp.ee/erxMK8CX",
+    "imagem": "assets/images/presentes/mixer-3-em-1-electrolux-preto-400w.jpg",
+    "reservado": false
+  },
+  {
+    "id": "kit-4-formas-assadeira-bolo-pizza-pao",
+    "nome": "Kit 4 Formas e Assadeiras (Bolo, Pizza, Retangular e Pão)",
+    "categoria": "Cozinha",
+    "icone": "pot",
+    "descricao": "Kit em aço carbono com forma de bolo com furo, forma de pizza, assadeira 37cm e forma de pão.",
+    "valorSugerido": 69.99,
+    "linkLoja": "https://br.shp.ee/WLq55EPJ",
+    "imagem": "assets/images/presentes/kit-4-formas-assadeira-bolo-pizza-pao.jpg",
+    "reservado": false
+  },
+  {
+    "id": "kit-12-potes-temperos-vidro-bambu",
+    "nome": "Kit 12 Potes Porta Temperos de Vidro com Tampa Bambu",
+    "categoria": "Cozinha",
+    "icone": "jar",
+    "descricao": "Conjunto com 12 potes de vidro com tampa de bambu para temperos e condimentos.",
+    "valorSugerido": 78.9,
+    "linkLoja": "https://br.shp.ee/5m9Tk9iK",
+    "imagem": "assets/images/presentes/kit-12-potes-temperos-vidro-bambu.jpg",
+    "reservado": false
+  },
+  {
+    "id": "kit-utensilios-inox-amassador-espremedor",
+    "nome": "Kit Utensílios Inox (Amassador, Espremedor e Descascador)",
+    "categoria": "Cozinha",
+    "icone": "utensils",
+    "descricao": "Kit de utensílios de cozinha em aço inox (opções de 3 ou 5 peças).",
+    "valorSugerido": 23.9,
+    "linkLoja": "https://br.shp.ee/wk715dWJ",
+    "imagem": "assets/images/presentes/kit-utensilios-inox-amassador-espremedor.jpg",
+    "reservado": false
+  },
+  {
+    "id": "escorredor-loucas-2-andares-dreno-360",
+    "nome": "Escorredor de Louças 2 Andares com Dreno 360° Preto",
+    "categoria": "Cozinha",
+    "icone": "basket",
+    "descricao": "Organizador de pia de 2 andares na cor preta com dreno giratório 360°, porta-copos e talheres.",
+    "valorSugerido": 78.69,
+    "linkLoja": "https://br.shp.ee/vMFzH3Gv",
+    "imagem": "assets/images/presentes/escorredor-loucas-2-andares-dreno-360.jpg",
+    "reservado": false
+  },
+  {
+    "id": "boleira-acrilico-com-tampa",
+    "nome": "Boleira com Tampa em Acrílico",
+    "categoria": "Mesa Posta",
+    "icone": "coffee",
+    "descricao": "Boleira elegante com tampa em acrílico transparente para bolos e sobremesas.",
+    "valorSugerido": 56.9,
+    "linkLoja": "https://br.shp.ee/QXhXUHKr",
+    "imagem": "assets/images/presentes/boleira-acrilico-com-tampa.jpg",
+    "reservado": false
+  },
+  {
+    "id": "jogo-lencol-percal-listras-3-pecas",
+    "nome": "Jogo de Lençol 3 Peças Percal Estampado (Listras)",
+    "categoria": "Sala & Quarto",
+    "icone": "bed",
+    "descricao": "Jogo de lençol percal estampado disponível em Solteiro, Casal e Queen (R$ 45,99 a R$ 98,00).",
+    "valorSugerido": 69.9,
+    "linkLoja": "https://br.shp.ee/KatzqLHS",
+    "imagem": "assets/images/presentes/jogo-lencol-percal-listras-3-pecas.jpg",
+    "reservado": false
+  },
+  {
     "id": "panela-pressao-45l-antiaderente",
     "nome": "Panela de Pressão 4,5L Antiaderente Teflon",
     "categoria": "Cozinha",
