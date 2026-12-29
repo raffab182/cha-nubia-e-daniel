@@ -120,28 +120,6 @@ window.CONVITE_CONFIG = {
   // a lista principal fica em data/presentes.json e pode ser editada em admin.html)
   presentes: [
     {
-      "id": "aparelho-jantar-rustico-tramontina",
-      "nome": "Aparelho de Jantar Rústico Marrom Tramontina",
-      "categoria": "Mesa Posta",
-      "icone": "utensils",
-      "descricao": "Jogo de pratos rasos, fundos e de sobremesa em tom marrom rústico (kits de R$ 77,90 a R$ 137,90).",
-      "valorSugerido": 137.9,
-      "linkLoja": "https://s.shopee.com.br/7KhMLBsFxU?share_channel_code=1",
-      "imagem": "",
-      "reservado": false
-    },
-    {
-      "id": "assadeiras-marinex-6-pecas",
-      "nome": "Conjunto de Assadeiras Marinex com Tampa (6 peças)",
-      "categoria": "Cozinha",
-      "icone": "jar",
-      "descricao": "Conjunto de assadeiras em vidro Marinex com tampa plástica (6 peças).",
-      "valorSugerido": 123.41,
-      "linkLoja": "https://br.shp.ee/eJQfG7JQ",
-      "imagem": "assets/images/presentes/assadeiras-marinex-6-pecas.jpg",
-      "reservado": false
-    },
-    {
       "id": "panela-pressao-45l-antiaderente",
       "nome": "Panela de Pressão 4,5L Antiaderente Teflon",
       "categoria": "Cozinha",
@@ -150,17 +128,6 @@ window.CONVITE_CONFIG = {
       "valorSugerido": 134.7,
       "linkLoja": "https://br.shp.ee/gbs1Qd97",
       "imagem": "assets/images/presentes/panela-pressao-45l-antiaderente.jpg",
-      "reservado": false
-    },
-    {
-      "id": "chaleira-eletrica-inox-vidro-18l",
-      "nome": "Chaleira Elétrica Inox e Vidro 1,8L",
-      "categoria": "Eletrodomésticos",
-      "icone": "kettle",
-      "descricao": "Chaleira elétrica 1,8 litros em aço inox e vidro para ferver água rapidinho.",
-      "valorSugerido": 36.9,
-      "linkLoja": "https://br.shp.ee/tnwUFbzF",
-      "imagem": "assets/images/presentes/chaleira-eletrica-inox-vidro-18l.jpg",
       "reservado": false
     },
     {
@@ -197,17 +164,6 @@ window.CONVITE_CONFIG = {
       "reservado": false
     },
     {
-      "id": "sanduicheira-grill-britania-750w",
-      "nome": "Sanduicheira e Grill Britânia Antiaderente 750W",
-      "categoria": "Eletrodomésticos",
-      "icone": "coffee",
-      "descricao": "Sanduicheira e grill Britânia BGR25A com chapas antiaderentes de 750W.",
-      "valorSugerido": 69.9,
-      "linkLoja": "https://br.shp.ee/irm3gu55",
-      "imagem": "assets/images/presentes/sanduicheira-grill-britania-750w.jpg",
-      "reservado": false
-    },
-    {
       "id": "aspirador-portatil-gaabor-2-em-1",
       "nome": "Aspirador de Pó Portátil 2 em 1 Gaabor",
       "categoria": "Eletrodomésticos",
@@ -227,17 +183,6 @@ window.CONVITE_CONFIG = {
       "valorSugerido": 53.9,
       "linkLoja": "https://br.shp.ee/EgtFhWcr",
       "imagem": "assets/images/presentes/kit-3-assadeiras-opaline-marinex.jpg",
-      "reservado": false
-    },
-    {
-      "id": "kit-formas-assadeiras-antiaderentes",
-      "nome": "Kit Formas e Assadeiras Antiaderentes",
-      "categoria": "Cozinha",
-      "icone": "pot",
-      "descricao": "Kit de formas antiaderentes para torta, bolo, pão e carnes.",
-      "valorSugerido": 59.9,
-      "linkLoja": "https://br.shp.ee/fRswkJyg",
-      "imagem": "assets/images/presentes/kit-formas-assadeiras-antiaderentes.jpg",
       "reservado": false
     },
     {
@@ -271,17 +216,6 @@ window.CONVITE_CONFIG = {
       "valorSugerido": 44.99,
       "linkLoja": "https://br.shp.ee/ovCdp1uw",
       "imagem": "assets/images/presentes/jogo-10-colheres-silicone-inox.jpg",
-      "reservado": false
-    },
-    {
-      "id": "kit-5-pecas-inox-cozinha",
-      "nome": "Kit 5 Peças Inox (Amassador, Descascador, Espremedor e Ralador)",
-      "categoria": "Cozinha",
-      "icone": "utensils",
-      "descricao": "Conjunto em aço inox com amassador de batata e alho, descascador, espremedor de limão e ralador 4 faces.",
-      "valorSugerido": 47.9,
-      "linkLoja": "https://br.shp.ee/QibZ4TKC",
-      "imagem": "assets/images/presentes/kit-5-pecas-inox-cozinha.jpg",
       "reservado": false
     },
     {
@@ -351,17 +285,6 @@ window.CONVITE_CONFIG = {
       "reservado": false
     },
     {
-      "id": "kit-porta-temperos-vidro-bambu",
-      "nome": "Kit 12/24 Potes Porta Temperos Vidro com Tampa Bambu",
-      "categoria": "Cozinha",
-      "icone": "jar",
-      "descricao": "Potes de vidro herméticos com tampa dosadora de bambu para temperos e condimentos.",
-      "valorSugerido": 59.99,
-      "linkLoja": "https://br.shp.ee/Hz8DhM27",
-      "imagem": "assets/images/presentes/kit-porta-temperos-vidro-bambu.jpg",
-      "reservado": false
-    },
-    {
       "id": "kit-20-potes-hermeticos-organizacao",
       "nome": "Kit 20 Potes Herméticos Organizadores (2,3L, 1,1L e 480ml)",
       "categoria": "Cozinha",
@@ -406,17 +329,6 @@ window.CONVITE_CONFIG = {
       "reservado": false
     },
     {
-      "id": "aparelho-jantar-16-pecas-preto-tacas",
-      "nome": "Aparelho de Jantar 16 Peças Preto com Taças Diamond",
-      "categoria": "Mesa Posta",
-      "icone": "utensils",
-      "descricao": "Conjunto completo Sayonara com pratos rasos, de sobremesa, bowls e taças Diamond.",
-      "valorSugerido": 172.31,
-      "linkLoja": "https://br.shp.ee/yFvE99sj",
-      "imagem": "assets/images/presentes/aparelho-jantar-16-pecas-preto-tacas.jpg",
-      "reservado": false
-    },
-    {
       "id": "kit-24-talheres-inox-belifou",
       "nome": "Kit 24 Talheres em Aço Inoxidável (Prata / Dourado)",
       "categoria": "Mesa Posta",
@@ -436,17 +348,6 @@ window.CONVITE_CONFIG = {
       "valorSugerido": 78.98,
       "linkLoja": "https://br.shp.ee/eWNGnoBL",
       "imagem": "assets/images/presentes/talheres-churrasco-jumbo-cabo-madeira.jpg",
-      "reservado": false
-    },
-    {
-      "id": "boleira-vidro-com-tampa-32cm",
-      "nome": "Boleira de Vidro com Tampa (32cm)",
-      "categoria": "Mesa Posta",
-      "icone": "coffee",
-      "descricao": "Prato com tampa em vidro 32cm para servir bolos e sobremesas com charme.",
-      "valorSugerido": 69.99,
-      "linkLoja": "https://br.shp.ee/kt9CMcVw",
-      "imagem": "assets/images/presentes/boleira-vidro-com-tampa-32cm.jpg",
       "reservado": false
     },
     {
@@ -549,17 +450,6 @@ window.CONVITE_CONFIG = {
       "reservado": false
     },
     {
-      "id": "lencol-400-fios-2-fronhas-toque-hotel",
-      "nome": "Lençol 400 Fios + 2 Fronhas Toque de Hotel Percal",
-      "categoria": "Sala & Quarto",
-      "icone": "pillow",
-      "descricao": "Lençol em percal 400 fios com toque de hotel acompanhado de 2 fronhas.",
-      "valorSugerido": 30.99,
-      "linkLoja": "https://br.shp.ee/8pukFemV",
-      "imagem": "",
-      "reservado": false
-    },
-    {
       "id": "jogo-4-toalhas-super-grossa-600g",
       "nome": "Jogo de 4 Toalhas Super Grossas 600g (100% Algodão)",
       "categoria": "Banho & Lavanderia",
@@ -622,7 +512,7 @@ window.CONVITE_CONFIG = {
       "descricao": "Ajude a patrocinar pão de queijo quentinho, frutas e café especial!",
       "valorSugerido": 60,
       "linkLoja": "",
-      "imagem": "",
+      "imagem": "assets/images/presentes/cota-cafe.jpg",
       "reservado": false
     },
     {
@@ -633,7 +523,7 @@ window.CONVITE_CONFIG = {
       "descricao": "Para encher nossa casa nova de verde, vida e frescor.",
       "valorSugerido": 85,
       "linkLoja": "",
-      "imagem": "",
+      "imagem": "assets/images/presentes/cota-plantinhas.jpg",
       "reservado": false
     },
     {
@@ -644,7 +534,7 @@ window.CONVITE_CONFIG = {
       "descricao": "Para comemorarmos depois de desempacotar a última caixa da mudança!",
       "valorSugerido": 150,
       "linkLoja": "",
-      "imagem": "",
+      "imagem": "assets/images/presentes/cota-jantar.jpg",
       "reservado": false
     }
   ],
