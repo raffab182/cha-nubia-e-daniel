@@ -792,25 +792,72 @@
       <button type="button" class="modal-close" id="gift-modal-close" aria-label="Fechar janela">
         Fechar ✕
       </button>
-      <div class="gift-modal-photo-wrap" id="gift-modal-photo-wrap" hidden>
-        <img src="" alt="" id="gift-modal-photo" />
-      </div>
-      <div class="gift-modal-icon" id="gift-modal-icon" aria-hidden="true"></div>
-      <span class="gift-modal-cat" id="gift-modal-cat">Cozinha</span>
-      <h3 class="gift-modal-title" id="gift-modal-title">Nome do Presente</h3>
-      <p class="gift-modal-desc" id="gift-modal-desc"></p>
-      <p class="gift-modal-price" id="gift-modal-price"></p>
 
-      <div class="gift-modal-actions">
-        <a href="#" id="gift-modal-store" target="_blank" rel="noopener noreferrer" class="btn btn-primary" hidden>
-          Ver produto na loja ↗
-        </a>
-        <a href="#" id="gift-modal-wa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          Avisar no WhatsApp que vou dar este
-        </a>
-        <button type="button" id="gift-modal-pix" class="btn btn-outline">
-          Presentear este valor via Pix
-        </button>
+      <!-- Estado padrão do modal -->
+      <div id="gift-modal-main">
+        <div class="gift-modal-photo-wrap" id="gift-modal-photo-wrap" hidden>
+          <img src="" alt="" id="gift-modal-photo" />
+        </div>
+        <div class="gift-modal-icon" id="gift-modal-icon" aria-hidden="true"></div>
+        <span class="gift-modal-cat" id="gift-modal-cat">Cozinha</span>
+        <h3 class="gift-modal-title" id="gift-modal-title">Nome do Presente</h3>
+        <p class="gift-modal-desc" id="gift-modal-desc"></p>
+        <p class="gift-modal-price" id="gift-modal-price"></p>
+
+        <!-- Bloco de reserva em tempo real (só aparece em produtos físicos quando a planilha está conectada) -->
+        <form class="gift-reserve-box" id="gift-reserve-form" hidden novalidate>
+          <label for="gift-guest-name" class="gift-reserve-label">
+            Escreva seu nome para marcar este presente como seu:
+          </label>
+          <input
+            type="text"
+            id="gift-guest-name"
+            class="form-input gift-reserve-input"
+            placeholder="Exemplo: Tia Maria ou João Silva"
+            autocomplete="name"
+            required
+          />
+          <span class="field-error" id="gift-reserve-error" hidden></span>
+          <button type="submit" class="btn btn-whatsapp" id="gift-reserve-submit">
+            ✓ Confirmar: vou dar este presente!
+          </button>
+          <p class="gift-reserve-hint">
+            Ao confirmar, este produto sai da lista para ninguém comprar repetido.
+          </p>
+        </form>
+
+        <div class="gift-modal-actions">
+          <a href="#" id="gift-modal-store" target="_blank" rel="noopener noreferrer" class="btn btn-primary" hidden>
+            Ver produto na loja ↗
+          </a>
+          <a href="#" id="gift-modal-wa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            Avisar no WhatsApp que vou dar este
+          </a>
+          <button type="button" id="gift-modal-pix" class="btn btn-outline">
+            Presentear este valor via Pix
+          </button>
+        </div>
+      </div>
+
+      <!-- Estado de confirmação após reservar na planilha -->
+      <div id="gift-modal-success" class="gift-success-state" hidden>
+        <div class="gift-success-icon" aria-hidden="true">✓</div>
+        <h3 class="gift-modal-title">Presente reservado!</h3>
+        <p class="gift-modal-desc" id="gift-success-text"></p>
+        <div class="gift-modal-actions">
+          <a href="#" id="gift-success-store" target="_blank" rel="noopener noreferrer" class="btn btn-primary" hidden>
+            Abrir na Shopee para comprar ↗
+          </a>
+          <a href="#" id="gift-success-wa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            Avisar Nubia &amp; Daniel no WhatsApp
+          </a>
+          <button type="button" id="gift-success-pix" class="btn btn-outline">
+            Presentear o valor via Pix
+          </button>
+          <button type="button" id="gift-success-close" class="btn btn-outline">
+            Voltar para o convite
+          </button>
+        </div>
       </div>
     </div>
   </div>

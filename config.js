@@ -69,6 +69,15 @@ window.CONVITE_CONFIG = {
     ehExemplo: false,
   },
 
+  // 5B. RESERVA DE PRESENTES EM TEMPO REAL (PLANILHA DO GOOGLE)
+  // Cole aqui a URL do Web App do Google Apps Script (termina com /exec).
+  // Veja o código pronto em docs/google-apps-script.gs.
+  // Obs.: "Mimos & Cotas" continuam sempre livres (Pix), apenas produtos físicos saem da lista.
+  reservas: {
+    scriptUrl: "",
+    ocultarReservados: true,
+  },
+
   // 6. ÁLBUM DE FOTOS DO CASAL (fallback caso abra index.html direto sem servidor;
   // a lista principal fica em data/fotos.json e pode ser editada em admin.html)
   fotos: [

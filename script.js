@@ -663,9 +663,64 @@
     }
   }
 
+  function getReservationConfig() {
+    const resCfg = cfg.reservas || {};
+    const url = String(resCfg.scriptUrl || "").trim();
+    return {
+      enabled: /^https:\/\/script\.google\.com\//i.test(url),
+      scriptUrl: url,
+      hideReserved: resCfg.ocultarReservados !== false,
+    };
+  }
+
+  function isUnlimitedGift(item) {
+    return item && item.categoria === "Mimos & Cotas";
+  }
+
+  async function fetchLiveReservedIds(scriptUrl) {
+    if (!scriptUrl) return [];
+    try {
+      const sep = scriptUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${scriptUrl}${sep}v=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return [];
+      const data = await res.json();
+      if (data && Array.isArray(data.reservedIds)) {
+        return data.reservedIds.map(String);
+      }
+    } catch {
+      /* ignora falha de rede para não bloquear o convite */
+    }
+    return [];
+  }
+
+  async function submitGiftReservation(scriptUrl, payload) {
+    // Usa text/plain para evitar preflight CORS no Google Apps Script
+    const res = await fetch(scriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error("Resposta inesperada da planilha. Tente novamente.");
+    }
+  }
+
   async function initGifts() {
-    const { items: gifts, isPreview } = await loadGiftItems();
+    const [{ items: rawGifts, isPreview }, liveReserved] = await Promise.all([
+      loadGiftItems(),
+      fetchLiveReservedIds(getReservationConfig().scriptUrl),
+    ]);
     if (isPreview) showAdminPreviewBar();
+
+    const resCfg = getReservationConfig();
+    const reservedSet = new Set(liveReserved);
+    const gifts = rawGifts.map((item) => ({
+      ...item,
+      reservado: !isUnlimitedGift(item) && (Boolean(item.reservado) || reservedSet.has(String(item.id))),
+    }));
 
     const filtersEl = $("#gift-filters");
     const categorySelectEl = $("#gift-category-select");
@@ -676,6 +731,8 @@
 
     const modal = $("#gift-modal");
     const modalClose = $("#gift-modal-close");
+    const modalMain = $("#gift-modal-main");
+    const modalSuccess = $("#gift-modal-success");
     const modalPhotoWrap = $("#gift-modal-photo-wrap");
     const modalPhoto = $("#gift-modal-photo");
     const modalIcon = $("#gift-modal-icon");
@@ -687,35 +744,71 @@
     const modalPix = $("#gift-modal-pix");
     const modalStore = $("#gift-modal-store");
 
+    const reserveForm = $("#gift-reserve-form");
+    const guestNameInput = $("#gift-guest-name");
+    const reserveError = $("#gift-reserve-error");
+    const reserveSubmit = $("#gift-reserve-submit");
+
+    const successText = $("#gift-success-text");
+    const successStore = $("#gift-success-store");
+    const successWa = $("#gift-success-wa");
+    const successPix = $("#gift-success-pix");
+    const successClose = $("#gift-success-close");
+
     let activeCategory = "Todos";
     let searchTerm = "";
     let selectedGift = null;
 
-    const categories = ["Todos", ...new Set(gifts.map((g) => g.categoria).filter(Boolean))];
+    function getVisibleBaseList() {
+      if (resCfg.hideReserved) {
+        return gifts.filter((g) => !g.reservado || isUnlimitedGift(g));
+      }
+      return gifts;
+    }
+
+    function syncReservedFromServer(ids) {
+      if (!Array.isArray(ids)) return;
+      const set = new Set(ids.map(String));
+      gifts.forEach((g) => {
+        if (!isUnlimitedGift(g) && set.has(String(g.id))) {
+          g.reservado = true;
+        }
+      });
+    }
+
+    function renderFilterControls() {
+      const visibleBase = getVisibleBaseList();
+      const categories = ["Todos", ...new Set(visibleBase.map((g) => g.categoria).filter(Boolean))];
+      if (!categories.includes(activeCategory)) activeCategory = "Todos";
+
+      if (filtersEl) {
+        filtersEl.innerHTML = categories
+          .map((cat) => {
+            const count = cat === "Todos" ? visibleBase.length : visibleBase.filter((g) => g.categoria === cat).length;
+            const isAct = cat === activeCategory;
+            return `<button type="button" role="tab" aria-selected="${isAct ? "true" : "false"}" class="filter-pill${isAct ? " active" : ""}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
+          })
+          .join("");
+      }
+
+      if (categorySelectEl) {
+        categorySelectEl.innerHTML = categories
+          .map((cat) => {
+            const count = cat === "Todos" ? visibleBase.length : visibleBase.filter((g) => g.categoria === cat).length;
+            const label = cat === "Todos" ? `Todas (${count})` : `${cat} (${count})`;
+            return `<option value="${escapeHtml(cat)}"${cat === activeCategory ? " selected" : ""}>${escapeHtml(label)}</option>`;
+          })
+          .join("");
+      }
+    }
 
     function setCategory(cat) {
       activeCategory = cat;
-      if (filtersEl) {
-        $$(".filter-pill", filtersEl).forEach((p) => {
-          const isAct = p.dataset.category === cat;
-          p.classList.toggle("active", isAct);
-          p.setAttribute("aria-selected", String(isAct));
-        });
-      }
-      if (categorySelectEl && categorySelectEl.value !== cat) {
-        categorySelectEl.value = cat;
-      }
+      renderFilterControls();
       renderGifts();
     }
 
     if (filtersEl) {
-      filtersEl.innerHTML = categories
-        .map((cat, i) => {
-          const count = cat === "Todos" ? gifts.length : gifts.filter((g) => g.categoria === cat).length;
-          return `<button type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" class="filter-pill${i === 0 ? " active" : ""}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
-        })
-        .join("");
-
       filtersEl.addEventListener("click", (e) => {
         const pill = e.target.closest(".filter-pill");
         if (!pill) return;
@@ -724,14 +817,6 @@
     }
 
     if (categorySelectEl) {
-      categorySelectEl.innerHTML = categories
-        .map((cat) => {
-          const count = cat === "Todos" ? gifts.length : gifts.filter((g) => g.categoria === cat).length;
-          const label = cat === "Todos" ? `Todas (${count})` : `${cat} (${count})`;
-          return `<option value="${escapeHtml(cat)}">${escapeHtml(label)}</option>`;
-        })
-        .join("");
-
       categorySelectEl.addEventListener("change", () => {
         setCategory(categorySelectEl.value);
       });
@@ -754,7 +839,8 @@
 
     function renderGifts() {
       if (!gridEl) return;
-      const filtered = gifts.filter((item) => {
+      const baseList = getVisibleBaseList();
+      const filtered = baseList.filter((item) => {
         const matchCat = activeCategory === "Todos" || item.categoria === activeCategory;
         const haystack = `${item.nome || ""} ${item.descricao || ""} ${item.categoria || ""}`.toLowerCase();
         const matchSearch = !searchTerm || haystack.includes(searchTerm);
@@ -767,7 +853,7 @@
         .map((item) => {
           const hasPhoto = isSafeImageSrc(item.imagem);
           const hasLink = isSafeUrl(item.linkLoja);
-          const reserved = Boolean(item.reservado);
+          const reserved = Boolean(item.reservado) && !isUnlimitedGift(item);
           const storeName = hasLink ? detectStoreName(item.linkLoja) : "";
           const compactStoreLabel = storeName && storeName !== "loja" ? `Ver na ${storeName} ↗` : "Ver na loja ↗";
 
@@ -816,6 +902,10 @@
       if (!modal) return;
       const hasPhoto = isSafeImageSrc(gift.imagem);
       const hasLink = isSafeUrl(gift.linkLoja);
+      const canReserve = resCfg.enabled && !isUnlimitedGift(gift);
+
+      if (modalMain) modalMain.hidden = false;
+      if (modalSuccess) modalSuccess.hidden = true;
 
       if (modalPhotoWrap && modalPhoto) {
         if (hasPhoto) {
@@ -838,27 +928,77 @@
           ? `Valor aproximado: ${formatBRL(gift.valorSugerido)}`
           : "";
       }
+
+      // Bloco de reserva na Planilha do Google (apenas produtos físicos)
+      if (reserveForm) {
+        reserveForm.hidden = !canReserve;
+        if (reserveError) {
+          reserveError.hidden = true;
+          reserveError.textContent = "";
+        }
+        if (reserveSubmit) {
+          reserveSubmit.disabled = false;
+          reserveSubmit.textContent = "✓ Confirmar: vou dar este presente!";
+        }
+      }
+
       if (modalWa) {
         const waMsg = `Oi ${cfg.anfitrioes.nomes}! Escolhi presentear vocês com "${gift.nome}" no Chá de Casa Nova! 🏡💛`;
         modalWa.href = buildWhatsAppUrl(waMsg);
+        // Quando a reserva via planilha está ativa para produto físico, o botão do WhatsApp fica secundário (ou aparece após reservar)
+        modalWa.hidden = canReserve;
       }
       if (modalPix) {
         modalPix.textContent = gift.valorSugerido
           ? `Presentear ${formatBRL(gift.valorSugerido)} via Pix`
           : "Contribuir via Pix";
+        modalPix.className = isUnlimitedGift(gift) ? "btn btn-primary" : "btn btn-outline";
       }
       if (modalStore) {
         if (hasLink) {
           modalStore.href = gift.linkLoja;
           modalStore.textContent = getStoreButtonLabel(gift.linkLoja);
+          modalStore.className = canReserve ? "btn btn-outline" : "btn btn-primary";
           modalStore.hidden = false;
         } else {
           modalStore.hidden = true;
         }
       }
+
       modal.hidden = false;
       document.body.style.overflow = "hidden";
-      modalClose && modalClose.focus();
+      if (canReserve && guestNameInput) {
+        guestNameInput.focus();
+      } else if (modalClose) {
+        modalClose.focus();
+      }
+    }
+
+    function showReservationSuccess(gift, guestName) {
+      if (modalMain) modalMain.hidden = true;
+      if (modalSuccess) modalSuccess.hidden = false;
+
+      if (successText) {
+        successText.textContent = `Obrigado, ${guestName}! Reservamos "${gift.nome}" no seu nome e já tiramos da lista para ninguém comprar repetido.`;
+      }
+      if (successStore) {
+        if (isSafeUrl(gift.linkLoja)) {
+          successStore.href = gift.linkLoja;
+          successStore.textContent = getStoreButtonLabel(gift.linkLoja);
+          successStore.hidden = false;
+        } else {
+          successStore.hidden = true;
+        }
+      }
+      if (successWa) {
+        const waMsg = `Oi ${cfg.anfitrioes.nomes}! Aqui é ${guestName}. Acabei de reservar "${gift.nome}" na lista de presentes do Chá de Casa Nova! 🏡💛`;
+        successWa.href = buildWhatsAppUrl(waMsg);
+      }
+      if (successPix) {
+        successPix.textContent = gift.valorSugerido
+          ? `Ou enviar ${formatBRL(gift.valorSugerido)} via Pix`
+          : "Ou contribuir via Pix";
+      }
     }
 
     function closeGiftModal() {
@@ -867,35 +1007,105 @@
       document.body.style.overflow = "";
     }
 
+    if (reserveForm) {
+      reserveForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!selectedGift || !resCfg.enabled) return;
+
+        const guestName = (guestNameInput.value || "").trim();
+        if (guestName.length < 2) {
+          if (reserveError) {
+            reserveError.textContent = "Por favor, escreva seu nome para reservar este presente.";
+            reserveError.hidden = false;
+          }
+          guestNameInput.focus();
+          return;
+        }
+
+        if (reserveError) reserveError.hidden = true;
+        if (reserveSubmit) {
+          reserveSubmit.disabled = true;
+          reserveSubmit.textContent = "Reservando presente...";
+        }
+
+        try {
+          const result = await submitGiftReservation(resCfg.scriptUrl, {
+            giftId: selectedGift.id,
+            giftName: selectedGift.nome,
+            guestName,
+            note: selectedGift.linkLoja || "",
+          });
+
+          if (result && Array.isArray(result.reservedIds)) {
+            syncReservedFromServer(result.reservedIds);
+          }
+
+          if (result && result.ok) {
+            selectedGift.reservado = true;
+            renderFilterControls();
+            renderGifts();
+            showReservationSuccess(selectedGift, guestName);
+            showToast("Presente reservado com sucesso!");
+          } else if (result && result.alreadyReserved) {
+            selectedGift.reservado = true;
+            renderFilterControls();
+            renderGifts();
+            if (reserveError) {
+              reserveError.textContent =
+                result.error || "Ops! Alguém acabou de escolher este presente. Escolha outro item da lista!";
+              reserveError.hidden = false;
+            }
+            if (reserveSubmit) {
+              reserveSubmit.disabled = true;
+              reserveSubmit.textContent = "Presente já escolhido";
+            }
+          } else {
+            throw new Error((result && result.error) || "Não foi possível reservar agora.");
+          }
+        } catch (err) {
+          if (reserveError) {
+            reserveError.textContent = err.message || "Falha de conexão. Tente novamente ou avise pelo WhatsApp.";
+            reserveError.hidden = false;
+          }
+          if (reserveSubmit) {
+            reserveSubmit.disabled = false;
+            reserveSubmit.textContent = "✓ Confirmar: vou dar este presente!";
+          }
+        }
+      });
+    }
+
     if (gridEl) {
       gridEl.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-gift-id]");
         if (!btn) return;
         const gift = gifts.find((g) => g.id === btn.dataset.giftId);
-        if (gift && !gift.reservado) openGiftModal(gift);
+        if (gift && (!gift.reservado || isUnlimitedGift(gift))) openGiftModal(gift);
       });
     }
 
     if (modalClose) modalClose.addEventListener("click", closeGiftModal);
+    if (successClose) successClose.addEventListener("click", closeGiftModal);
     if (modal) {
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closeGiftModal();
       });
     }
-    if (modalPix) {
-      modalPix.addEventListener("click", () => {
-        const gift = selectedGift;
-        closeGiftModal();
-        if (gift) {
-          selectPixAmountProgrammatically(gift.valorSugerido || 0, gift.nome);
-        }
-      });
-    }
+    const handleJumpToPix = () => {
+      const gift = selectedGift;
+      closeGiftModal();
+      if (gift) {
+        selectPixAmountProgrammatically(gift.valorSugerido || 0, gift.nome);
+      }
+    };
+    if (modalPix) modalPix.addEventListener("click", handleJumpToPix);
+    if (successPix) successPix.addEventListener("click", handleJumpToPix);
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && modal && !modal.hidden) closeGiftModal();
     });
 
+    renderFilterControls();
     renderGifts();
   }
 
