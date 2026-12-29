@@ -416,5 +416,60 @@
     "linkLoja": "",
     "imagem": "assets/images/presentes/cota-jantar.jpg",
     "reservado": false
+  },
+  {
+    "id": "cota-pizza",
+    "nome": "Cota: Pizza da Primeira Noite (entre as caixas!)",
+    "categoria": "Mimos & Cotas",
+    "icone": "sparkle",
+    "descricao": "Porque no dia da mudança o fogão ainda não está ligado — salve nosso primeiro jantar sentado no chão!",
+    "valorSugerido": 70,
+    "linkLoja": "",
+    "imagem": "assets/images/presentes/cota-pizza.jpg",
+    "reservado": false
+  },
+  {
+    "id": "cota-cinema",
+    "nome": "Cota: Noite de Cinema e Pipoca no Sofá Novo",
+    "categoria": "Mimos & Cotas",
+    "icone": "heart",
+    "descricao": "Pipoca amanteigada, mantinha quentinha e um filme bom para estrear a sala nova!",
+    "valorSugerido": 55,
+    "linkLoja": "",
+    "imagem": "assets/images/presentes/cota-cinema.jpg",
+    "reservado": false
+  },
+  {
+    "id": "cota-churrasco",
+    "nome": "Cota: Churrasco de Boas-Vindas",
+    "categoria": "Mimos & Cotas",
+    "icone": "board",
+    "descricao": "Ajude a patrocinar a picanha, o pão de alho e a cerveja gelada para receber vocês em breve!",
+    "valorSugerido": 120,
+    "linkLoja": "",
+    "imagem": "assets/images/presentes/cota-churrasco.jpg",
+    "reservado": false
+  },
+  {
+    "id": "cota-mercado",
+    "nome": "Cota: Kit Sobrevivência do Primeiro Mercado",
+    "categoria": "Mimos & Cotas",
+    "icone": "basket",
+    "descricao": "Para abastecer a despensa com arroz, feijão, azeite, café e aquele docinho essencial.",
+    "valorSugerido": 100,
+    "linkLoja": "",
+    "imagem": "assets/images/presentes/cota-mercado.jpg",
+    "reservado": false
+  },
+  {
+    "id": "cota-vinho",
+    "nome": "Cota: Vinho e Queijos na Varanda",
+    "categoria": "Mimos & Cotas",
+    "icone": "sparkle",
+    "descricao": "Para brindarmos juntos às novas conquistas e noites gostosas no nosso novo cantinho!",
+    "valorSugerido": 95,
+    "linkLoja": "",
+    "imagem": "assets/images/presentes/cota-vinho.jpg",
+    "reservado": false
   }
 ]
