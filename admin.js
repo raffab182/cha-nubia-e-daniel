@@ -86,7 +86,7 @@
     try {
       const host = new URL(url).hostname.toLowerCase();
       if (host.includes("amazon") || host.includes("amzn.to")) return "Amazon";
-      if (host.includes("mercadolivre") || host.includes("mercadolibre")) return "Mercado Livre";
+      if (host.includes("mercadolivre") || host.includes("mercadolibre") || host.includes("meli.la")) return "Mercado Livre";
       if (host.includes("shopee") || host.includes("shp.ee")) return "Shopee";
       if (host.includes("magazineluiza") || host.includes("magalu")) return "Magalu";
       if (host.includes("casasbahia")) return "Casas Bahia";
@@ -100,6 +100,7 @@
       if (host.includes("carrefour")) return "Carrefour";
       if (host.includes("fastshop")) return "Fast Shop";
       if (host.includes("kabum")) return "KaBuM!";
+      if (host.includes("zelo.com")) return "Zelo";
       return host.replace(/^www\./, "");
     } catch {
       return "";

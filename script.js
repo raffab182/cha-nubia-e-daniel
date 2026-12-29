@@ -564,7 +564,7 @@
     try {
       const host = new URL(url).hostname.toLowerCase();
       if (host.includes("amazon") || host.includes("amzn.to")) return "Amazon";
-      if (host.includes("mercadolivre") || host.includes("mercadolibre")) return "Mercado Livre";
+      if (host.includes("mercadolivre") || host.includes("mercadolibre") || host.includes("meli.la")) return "Mercado Livre";
       if (host.includes("shopee") || host.includes("shp.ee")) return "Shopee";
       if (host.includes("magazineluiza") || host.includes("magalu")) return "Magalu";
       if (host.includes("casasbahia")) return "Casas Bahia";
@@ -580,6 +580,7 @@
       if (host.includes("ponto")) return "Ponto";
       if (host.includes("fastshop")) return "Fast Shop";
       if (host.includes("kabum")) return "KaBuM!";
+      if (host.includes("zelo.com")) return "Zelo";
       return "loja";
     } catch {
       return "loja";
@@ -855,7 +856,8 @@
           const hasLink = isSafeUrl(item.linkLoja);
           const reserved = Boolean(item.reservado) && !isUnlimitedGift(item);
           const storeName = hasLink ? detectStoreName(item.linkLoja) : "";
-          const compactStoreLabel = storeName && storeName !== "loja" ? `Ver na ${storeName} ↗` : "Ver na loja ↗";
+          const prep = ["Mercado Livre", "Carrefour", "Extra", "Ponto"].includes(storeName) ? "no" : "na";
+          const compactStoreLabel = storeName && storeName !== "loja" ? `Ver ${prep} ${storeName} ↗` : "Ver na loja ↗";
 
           return `
         <article class="gift-card${reserved ? " is-reserved" : ""}" data-category="${escapeHtml(item.categoria)}">

@@ -129,6 +129,28 @@ window.CONVITE_CONFIG = {
   // a lista principal fica em data/presentes.json e pode ser editada em admin.html)
   presentes: [
     {
+      "id": "edredom-zelo-malha-premium-casal",
+      "nome": "Edredom Zelo Malha Premium Casal (100% Algodão)",
+      "categoria": "Sala & Quarto",
+      "icone": "bed",
+      "descricao": "Edredom Casal Zelo (2,10×2,40m) em malha premium 100% algodão fio penteado (R$ 211,10 no Pix).",
+      "valorSugerido": 219.9,
+      "linkLoja": "https://www.zelo.com.br/edredom-zelo-malha-premium-casal-100-algodao-fio-penteado-p1011587",
+      "imagem": "assets/images/presentes/edredom-zelo-malha-premium-casal.jpg",
+      "reservado": false
+    },
+    {
+      "id": "jogo-toalhas-4-pecas-loft-camesa",
+      "nome": "Jogo de Toalhas 4 Peças 100% Algodão Loft Camesa",
+      "categoria": "Banho & Lavanderia",
+      "icone": "towel",
+      "descricao": "Jogo Camesa linha Loft 100% algodão 400g/m² com 2 toalhas de banho (70×130cm) e 2 de rosto.",
+      "valorSugerido": 119.9,
+      "linkLoja": "https://meli.la/1S8y687",
+      "imagem": "assets/images/presentes/jogo-toalhas-4-pecas-loft-camesa.jpg",
+      "reservado": false
+    },
+    {
       "id": "aparelho-jantar-20-pecas-tramontina-mare",
       "nome": "Aparelho de Jantar 20 Peças Tramontina Porcelana",
       "categoria": "Mesa Posta",
