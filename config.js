@@ -28,7 +28,7 @@ window.CONVITE_CONFIG = {
     dataISO: "2027-02-06T14:00:00-03:00",
     duracaoHoras: 8,
     dataTexto: "Sábado, 06 de Fevereiro de 2027",
-    horario: "14:00 às 22:00",
+    horario: "A partir das 14h00",
     dataLimiteConfirmacao: "30 de Janeiro",
     dicaTraje: "Venha leve e à vontade — o mais importante é celebrar juntinho!",
     oQueVaiTer: "Muita alegria, comidinhas gostosas, boa conversa e celebração no Salão de Festa 1.",
