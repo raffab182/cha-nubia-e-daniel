@@ -1,0 +1,44 @@
+[
+  {
+    "id": "casal-1",
+    "src": "assets/images/casal-1.jpg",
+    "etiqueta": "Juntinhos",
+    "legenda": "De mãos dadas construindo nossos sonhos e nossa história",
+    "foco": "center 35%"
+  },
+  {
+    "id": "casal-2",
+    "src": "assets/images/casal-2.jpg",
+    "etiqueta": "Muitas risadas",
+    "legenda": "Que na casa nova nunca falte esse sorriso e essa leveza",
+    "foco": "center 28%"
+  },
+  {
+    "id": "casal-3",
+    "src": "assets/images/casal-3.jpg",
+    "etiqueta": "Gramado",
+    "legenda": "Colecionando memórias e lugares especiais pelo caminho",
+    "foco": "center 22%"
+  },
+  {
+    "id": "casal-4",
+    "src": "assets/images/casal-4.jpg",
+    "etiqueta": "Um brinde",
+    "legenda": "Celebrando cada conquista — e agora o nosso novo lar!",
+    "foco": "center 26%"
+  },
+  {
+    "id": "casal-5",
+    "src": "assets/images/casal-5.jpg",
+    "etiqueta": "Aventura a dois",
+    "legenda": "Parceria de verdade em todas as estradas da vida",
+    "foco": "center 25%"
+  },
+  {
+    "id": "casal-6",
+    "src": "assets/images/casal-6.jpg",
+    "etiqueta": "Novo horizonte",
+    "legenda": "Olhando juntos para o capítulo mais lindo das nossas vidas",
+    "foco": "center 45%"
+  }
+]

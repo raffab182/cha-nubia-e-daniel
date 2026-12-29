@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel dos Anfitriões — Presentes e Fotos do Casal</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F6F1E7'/%3E%3Cpath d='M12 31L32 14l20 17' fill='none' stroke='%239F4B2F' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 28v21a3 3 0 003 3h22a3 3 0 003-3V28' fill='none' stroke='%232B1F18' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 43s-7-4.5-7-9.2a4 4 0 017-2.6 4 4 0 017 2.6c0 4.7-7 9.2-7 9.2z' fill='%239F4B2F'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <div class="admin-brand">
+        <span class="admin-badge">Área Oculta</span>
+        <div>
+          <h1 class="admin-title">Painel dos Anfitriões</h1>
+          <p class="admin-subtitle" id="admin-hosts-label">Nubia &amp; Daniel — Chá de Casa Nova</p>
+        </div>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <button type="button" class="btn btn-sage btn-sm" id="btn-preview-site">
+          Visualizar no Convite ↗
+        </button>
+        <a href="index.html" class="btn btn-outline btn-sm">Voltar ao site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Abas: Presentes | Fotos do Casal -->
+    <div class="admin-tabs" role="tablist" aria-label="Gerenciar conteúdo do convite">
+      <button type="button" role="tab" aria-selected="true" class="admin-tab active" data-tab="presentes">
+        Lista de Presentes (<span id="tab-count-products">0</span>)
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="admin-tab" data-tab="fotos">
+        Fotos do Casal (<span id="tab-count-photos">0</span>)
+      </button>
+    </div>
+
+    <!-- Status das alterações -->
+    <div class="status-banner" id="status-banner" hidden>
+      <div class="status-banner-text" id="status-banner-text"></div>
+    </div>
+
+    <div class="admin-grid">
+      <!-- ==================== COLUNA ESQUERDA: CADASTRO ==================== -->
+      <div>
+        <!-- ABA 1: FORMULÁRIO DE PRODUTOS -->
+        <section class="rustic-card admin-panel" id="panel-presentes" aria-labelledby="form-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="form-heading">Cadastrar novo produto</h2>
+            <span class="edit-pill" id="edit-pill" hidden>Editando item</span>
+          </div>
+
+          <form id="product-form" class="admin-form" novalidate>
+            <input type="hidden" id="prod-id" />
+
+            <div class="form-group">
+              <label for="prod-name" class="form-label">Nome do produto *</label>
+              <input
+                type="text"
+                id="prod-name"
+                class="form-input"
+                placeholder="Ex.: Cafeteira Elétrica Inox ou Jogo de Panelas"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prod-link" class="form-label">Link do produto na loja (opcional)</label>
+              <div class="input-with-action">
+                <input
+                  type="url"
+                  id="prod-link"
+                  class="form-input"
+                  placeholder="https://www.amazon.com.br/... ou Mercado Livre / Shopee"
+                />
+                <a
+                  href="#"
+                  id="btn-test-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                  hidden
+                >
+                  Testar ↗
+                </a>
+              </div>
+              <span class="field-hint" id="store-detected-hint">
+                Cole o link da Amazon, Mercado Livre, Shopee, Magalu ou qualquer loja online.
+              </span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prod-category" class="form-label">Categoria *</label>
+                <input
+                  type="text"
+                  id="prod-category"
+                  list="category-suggestions"
+                  class="form-input"
+                  value="Cozinha"
+                  required
+                />
+                <datalist id="category-suggestions">
+                  <option value="Cozinha"></option>
+                  <option value="Mesa Posta"></option>
+                  <option value="Eletrodomésticos"></option>
+                  <option value="Sala &amp; Quarto"></option>
+                  <option value="Banho &amp; Lavanderia"></option>
+                  <option value="Decoração"></option>
+                  <option value="Mimos &amp; Cotas"></option>
+                </datalist>
+              </div>
+
+              <div class="form-group">
+                <label for="prod-price" class="form-label">Valor aproximado (R$)</label>
+                <div class="currency-input-wrap admin-currency">
+                  <span class="currency-prefix">R$</span>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="prod-price"
+                    placeholder="0,00"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-desc" class="form-label">Descrição ou observação (opcional)</label>
+              <textarea
+                id="prod-desc"
+                rows="2"
+                class="form-input"
+                placeholder="Ex.: Voltagem 110V, cor preta ou madeira, tamanho Queen..."
+              ></textarea>
+            </div>
+
+            <!-- Foto do produto (URL ou upload comprimido) -->
+            <div class="form-group">
+              <label for="prod-image" class="form-label">Foto do produto (opcional)</label>
+              <input
+                type="url"
+                id="prod-image"
+                class="form-input"
+                placeholder="Cole o link de uma imagem ou envie do celular abaixo"
+              />
+              <div class="upload-row">
+                <label class="btn btn-outline btn-sm upload-btn">
+                  <input type="file" id="prod-image-file" accept="image/*" hidden />
+                  <span>Enviar foto do celular / PC</span>
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-clear-image" hidden>
+                  Remover foto
+                </button>
+              </div>
+              <div class="image-preview-box" id="image-preview-box" hidden>
+                <img src="" alt="Prévia do produto" id="image-preview-el" />
+              </div>
+            </div>
+
+            <!-- Ícone rústico -->
+            <div class="form-group">
+              <span class="form-label">Ícone rústico (caso não coloque foto)</span>
+              <div class="icon-picker" id="icon-picker" role="radiogroup" aria-label="Escolher ícone"></div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="prod-reserved" />
+              <span>Marcar como <strong>já presenteado</strong> (aparece como ganho no site)</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-save-product">
+                + Adicionar Produto à Lista
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-edit" hidden>
+                Cancelar edição
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-clear-form">
+                Limpar campos
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ABA 2: FORMULÁRIO DE FOTOS DO CASAL -->
+        <section class="rustic-card admin-panel" id="panel-fotos" hidden aria-labelledby="photo-form-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="photo-form-heading">Adicionar foto do casal</h2>
+            <span class="edit-pill" id="photo-edit-pill" hidden>Editando foto</span>
+          </div>
+
+          <form id="photo-form" class="admin-form" novalidate>
+            <input type="hidden" id="photo-id" />
+
+            <div class="form-group">
+              <label for="photo-src" class="form-label">Foto de Nubia &amp; Daniel *</label>
+              <div class="upload-row upload-row-prominent">
+                <label class="btn btn-primary btn-sm upload-btn">
+                  <input type="file" id="photo-file" accept="image/*" hidden />
+                  <span>Escolher foto do celular / PC</span>
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-clear-photo-src" hidden>
+                  Trocar foto
+                </button>
+              </div>
+              <input
+                type="text"
+                id="photo-src"
+                class="form-input"
+                placeholder="Ou cole o caminho/link da foto (ex.: assets/images/casal-1.jpg)"
+              />
+              <span class="field-hint">
+                Ao escolher do celular/PC, a foto já é otimizada automaticamente para carregar rápido no WhatsApp.
+              </span>
+              <div class="image-preview-box photo-preview-lg" id="photo-preview-box" hidden>
+                <img src="" alt="Prévia da foto do casal" id="photo-preview-el" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="photo-tag" class="form-label">Etiqueta curta (opcional)</label>
+              <input
+                type="text"
+                id="photo-tag"
+                class="form-input"
+                placeholder="Ex.: Nosso noivado, Chave na mão, Viagem especial..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="photo-caption" class="form-label">Legenda carinhosa *</label>
+              <textarea
+                id="photo-caption"
+                rows="2"
+                class="form-input"
+                placeholder="Ex.: O dia em que pegamos as chaves do nosso cantinho!"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-save-photo">
+                + Adicionar Foto ao Álbum
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-photo-edit" hidden>
+                Cancelar edição
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-clear-photo-form">
+                Limpar campos
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ==================== COLUNA DIREITA: PUBLICAR NO SITE ==================== -->
+      <aside class="admin-sidebar">
+        <section class="rustic-card admin-panel" aria-labelledby="publish-heading">
+          <h2 class="panel-title" id="publish-heading">Publicar para os convidados</h2>
+          <p class="panel-intro">
+            As alterações em <strong>Presentes</strong> e <strong>Fotos do Casal</strong> ficam salvas neste aparelho para você testar na hora e vão ao ar para todos os convidados assim que publicar abaixo.
+          </p>
+
+          <!-- Opção 1: Publicar direto no GitHub -->
+          <div class="publish-box">
+            <h3 class="publish-subtitle">Opção 1 — Publicar em 1 clique no GitHub</h3>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="gh-owner" class="form-label">Usuário GitHub</label>
+                <input type="text" id="gh-owner" class="form-input" placeholder="ex.: danielsilva" />
+              </div>
+              <div class="form-group">
+                <label for="gh-repo" class="form-label">Repositório</label>
+                <input type="text" id="gh-repo" class="form-input" placeholder="ex.: cha-de-casa-nova" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="gh-branch" class="form-label">Branch</label>
+                <input type="text" id="gh-branch" class="form-input" value="main" />
+              </div>
+              <div class="form-group">
+                <label for="gh-token" class="form-label">Token do GitHub</label>
+                <input
+                  type="password"
+                  id="gh-token"
+                  class="form-input"
+                  placeholder="github_pat_..."
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <p class="security-note">
+              Seu token fica salvo <strong>apenas neste navegador</strong> (nunca vai para o código público). Sem ele, nenhum convidado consegue alterar nada.
+            </p>
+
+            <details class="token-help">
+              <summary>Como criar o Token do GitHub em 1 minuto</summary>
+              <ol>
+                <li>Acesse <strong>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+                <li>Clique em <strong>Generate new token</strong>.</li>
+                <li>Em <strong>Repository access</strong>, selecione <em>Only select repositories</em> e escolha apenas o repositório do convite.</li>
+                <li>Em <strong>Permissions → Repository permissions</strong>, mude <strong>Contents</strong> para <em>Read and write</em>.</li>
+                <li>Clique em <strong>Generate token</strong> e cole o código no campo acima.</li>
+              </ol>
+            </details>
+
+            <button type="button" class="btn btn-whatsapp publish-btn" id="btn-publish-github">
+              Publicar Alterações no Site Agora
+            </button>
+          </div>
+
+          <!-- Opção 2: Baixar ou copiar JSON -->
+          <div class="publish-box publish-box-alt">
+            <h3 class="publish-subtitle">Opção 2 — Exportar arquivos (sem token)</h3>
+            <p class="field-hint">
+              Baixe o arquivo da aba atual e substitua em <code>data/presentes.json</code> ou <code>data/fotos.json</code> no GitHub.
+            </p>
+            <div class="export-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-download-json">
+                Baixar presentes.json
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-json">
+                Copiar JSON
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-reload-live">
+                Recarregar dados publicados
+              </button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ==================== LISTA DE PRODUTOS CADASTRADOS ==================== -->
+    <section class="rustic-card admin-panel admin-list-panel" id="list-panel-presentes" aria-labelledby="list-heading">
+      <div class="list-header">
+        <div>
+          <h2 class="panel-title" id="list-heading">Produtos cadastrados</h2>
+          <p class="list-stats" id="list-stats">0 produtos</p>
+        </div>
+
+        <div class="list-tools">
+          <input
+            type="search"
+            id="admin-search"
+            class="form-input admin-search"
+            placeholder="Filtrar produtos..."
+          />
+          <button type="button" class="btn btn-outline btn-sm btn-danger-outline" id="btn-clear-all">
+            Limpar toda a lista
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-products-list" id="admin-products-list"></div>
+
+      <div class="gifts-empty" id="admin-empty" hidden>
+        <p>Nenhum produto cadastrado ainda. Use o formulário acima para adicionar seus primeiros itens com link!</p>
+      </div>
+    </section>
+
+    <!-- ==================== LISTA DE FOTOS DO CASAL ==================== -->
+    <section class="rustic-card admin-panel admin-list-panel" id="list-panel-fotos" hidden aria-labelledby="photos-list-heading">
+      <div class="list-header">
+        <div>
+          <h2 class="panel-title" id="photos-list-heading">Fotos do casal no álbum</h2>
+          <p class="list-stats" id="photos-stats">0 fotos</p>
+        </div>
+
+        <div class="list-tools">
+          <button type="button" class="btn btn-outline btn-sm btn-danger-outline" id="btn-clear-all-photos">
+            Limpar todas as fotos
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-products-list" id="admin-photos-list"></div>
+
+      <div class="gifts-empty" id="admin-photos-empty" hidden>
+        <p>Nenhuma foto adicionada ainda. Escolha fotos de Nubia &amp; Daniel no formulário acima!</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

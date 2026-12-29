@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chá de Casa Nova — Nubia &amp; Daniel</title>
+  <meta
+    name="description"
+    content="Venha celebrar conosco o Chá de Casa Nova de Nubia &amp; Daniel! Dia 06/02/2027, das 14:00 às 22:00, no Salão de festa 1. Sua presença tornará nosso momento ainda mais especial!"
+  />
+
+  <!-- Open Graph (prévia bonita ao compartilhar no WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://raffab182.github.io/cha-nubia-e-daniel/" />
+  <meta property="og:title" content="Chá de Casa Nova — Nubia &amp; Daniel (06/02/2027)" />
+  <meta
+    property="og:description"
+    content="Estamos muito felizes em dar esse passo tão importante em nossas vidas! 06/02/2027, das 14h às 22h — Salão de festa 1. Toque para ver o endereço, presentes e confirmar presença!"
+  />
+  <meta property="og:image" content="https://raffab182.github.io/cha-nubia-e-daniel/assets/images/hero.jpg" />
+  <meta property="og:image:width" content="1344" />
+  <meta property="og:image:height" content="756" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#9F4B2F" />
+
+  <!-- Favicon SVG rústico (casinha com coração) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F6F1E7'/%3E%3Cpath d='M12 31L32 14l20 17' fill='none' stroke='%239F4B2F' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 28v21a3 3 0 003 3h22a3 3 0 003-3V28' fill='none' stroke='%232B1F18' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 43s-7-4.5-7-9.2a4 4 0 017-2.6 4 4 0 017 2.6c0 4.7-7 9.2-7 9.2z' fill='%239F4B2F'/%3E%3C/svg%3E"
+  />
+
+  <!-- Fontes Google (alta legibilidade + toque editorial rústico) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo do convite</a>
+
+  <!-- Barra de prévia (só aparece para os anfitriões quando testam alterações do painel oculto) -->
+  <div class="admin-preview-bar" id="admin-preview-bar" hidden>
+    <div class="container admin-preview-inner">
+      <span><strong>Modo Prévia:</strong> vendo produtos editados neste aparelho (ainda não publicados no GitHub).</span>
+      <div class="admin-preview-actions">
+        <a href="admin.html" class="btn btn-sm btn-primary">Voltar ao Cadastro</a>
+        <button type="button" class="btn btn-sm btn-outline" id="btn-exit-preview">Ver lista publicada</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Textura sutil de papel artesanal -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Navegação superior clara e acessível -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Início — Nubia e Daniel">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 13.5L14 5l10 8.5" />
+            <path d="M7.5 12v10a1.5 1.5 0 001.5 1.5h10a1.5 1.5 0 001.5-1.5V12" />
+            <path d="M14 19.3s-3.3-2.1-3.3-4.3a1.9 1.9 0 013.3-1.2 1.9 1.9 0 013.3 1.2c0 2.2-3.3 4.3-3.3 4.3z" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text" data-bind="anfitrioes.nomes">Nubia &amp; Daniel</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#detalhes">Contagem</a>
+        <a href="#local">Local</a>
+        <a href="#presentes">Presentes</a>
+        <a href="#pix">Pix</a>
+        <a href="#album">Fotos</a>
+        <a href="#confirmar" class="nav-cta">Confirmar Presença</a>
+      </nav>
+
+      <div class="header-tools">
+        <!-- Controle simples de tamanho de letra para leitura confortável -->
+        <div class="font-size-controls" role="group" aria-label="Tamanho da letra">
+          <button
+            type="button"
+            class="font-btn"
+            id="btn-font-dec"
+            aria-label="Diminuir tamanho da letra"
+            title="Diminuir letra"
+          >
+            A−
+          </button>
+          <button
+            type="button"
+            class="font-btn font-btn-inc"
+            id="btn-font-inc"
+            aria-label="Aumentar tamanho da letra"
+            title="Aumentar letra"
+          >
+            A+
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Abrir menu de seções"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu expansível mobile com botões grandes e fáceis de tocar -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Menu de seções">
+        <a href="#detalhes">1. Mensagem e Contagem Regressiva</a>
+        <a href="#local">2. Data, Horário e Endereço</a>
+        <a href="#presentes">3. Lista de Presentes</a>
+        <a href="#pix">4. Área Pix (Contribuir)</a>
+        <a href="#album">5. Álbum de Fotos</a>
+        <a href="#confirmar" class="btn btn-whatsapp mobile-nav-cta">Confirmar Presença no WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ==================== HERO / CAPA ==================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" id="hero-bg" role="presentation"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 180 34" width="150" height="28" fill="none">
+            <path d="M12 17c22 0 38-9 56-9 10 0 18 4 22 9 4-5 12-9 22-9 18 0 34 9 56 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+            <path d="M90 17c-6-7-13-11-22-11m22 11c6-7 13-11 22-11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="75" cy="9" rx="5.5" ry="2.6" transform="rotate(-24 75 9)" fill="currentColor" opacity="0.85"/>
+            <ellipse cx="105" cy="9" rx="5.5" ry="2.6" transform="rotate(24 105 9)" fill="currentColor" opacity="0.85"/>
+            <circle cx="90" cy="19" r="2.8" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <p class="hero-eyebrow" data-bind="anfitrioes.tituloEvento">Chá de Casa Nova</p>
+
+        <h1 class="hero-title" id="hero-title">
+          Nubia <span class="amp">&amp;</span> Daniel
+        </h1>
+
+        <p class="hero-subtitle" data-bind="anfitrioes.fraseCapa">
+          Sua presença tornará nosso momento ainda mais especial!
+        </p>
+
+        <div class="hero-meta-pill">
+          <span class="meta-item">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="4.5" width="14" height="12.5" rx="2.5"/>
+              <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14"/>
+            </svg>
+            <strong data-bind="evento.dataTexto">Sábado, 06 de Fevereiro de 2027</strong>
+          </span>
+          <span class="meta-dot" aria-hidden="true">•</span>
+          <span class="meta-item">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5"/>
+              <path d="M10 6v4l2.8 1.8"/>
+            </svg>
+            <strong data-bind="evento.horario">14:00 às 22:00</strong>
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#confirmar" class="btn btn-primary btn-lg">
+            <span>Confirmar Minha Presença</span>
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 10h12m-4.5-4.5L16 10l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#local" class="btn btn-hero-ghost btn-lg">Ver Endereço e Horário</a>
+        </div>
+
+        <!-- Guia de atalhos rápidos para quem quer ir direto ao que procura -->
+        <nav class="quick-guide" aria-label="Atalhos rápidos do convite">
+          <p class="quick-guide-label">Escolha o que deseja ver:</p>
+          <div class="quick-guide-grid">
+            <a href="#local" class="quick-chip">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M10 18s5.5-4.9 5.5-9.2a5.5 5.5 0 10-11 0C4.5 13.1 10 18 10 18z"/>
+                <circle cx="10" cy="8.8" r="2"/>
+              </svg>
+              <span>Onde será</span>
+            </a>
+            <a href="#presentes" class="quick-chip">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="8" width="14" height="9" rx="1.5"/>
+                <path d="M2.5 5.5h15v2.5h-15zM10 5.5V17M10 5.5C8.6 3.2 5.8 3.5 6.5 5.5M10 5.5c1.4-2.3 4.2-2 3.5 0"/>
+              </svg>
+              <span>Presentes</span>
+            </a>
+            <a href="#pix" class="quick-chip">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="6" height="6" rx="1"/>
+                <rect x="11" y="3" width="6" height="6" rx="1"/>
+                <rect x="3" y="11" width="6" height="6" rx="1"/>
+                <path d="M11 11h2v2h-2zM15 11h2v6h-6v-2h4z"/>
+              </svg>
+              <span>Fazer um Pix</span>
+            </a>
+            <a href="#album" class="quick-chip">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="12" rx="2"/>
+                <circle cx="7.5" cy="8.5" r="1.4"/>
+                <path d="M3.5 14l3.8-3.5 3 2.7 2.5-2.2 3.7 3"/>
+              </svg>
+              <span>Ver Fotos</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Divisória orgânica -->
+      <div class="wave-divider wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,36 C240,76 480,4 720,38 C960,72 1200,12 1440,42 L1440,72 L0,72 Z" fill="var(--bg-linen)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== BOAS-VINDAS & CONTAGEM REGRESSIVA ==================== -->
+    <section class="section section-welcome" id="detalhes">
+      <div class="container">
+        <div class="welcome-card">
+          <span class="section-eyebrow">Bem-vindos ao nosso lar</span>
+          <h2 class="section-title" data-bind="anfitrioes.boasVindasTitulo">
+            Um novo capítulo, um lar cheio de carinho
+          </h2>
+          <div class="botanical-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 36 22" width="32" height="20" fill="none">
+              <path d="M4 17c6-9 13-12 14-12s8 3 14 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18 5v14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <ellipse cx="12" cy="11" rx="4" ry="2" transform="rotate(-35 12 11)" fill="currentColor" opacity="0.5"/>
+              <ellipse cx="24" cy="11" rx="4" ry="2" transform="rotate(35 24 11)" fill="currentColor" opacity="0.5"/>
+            </svg>
+            <span></span>
+          </div>
+          <p class="welcome-text" data-bind="anfitrioes.boasVindasTexto">
+            Depois de muitos sonhos, planos e caixas de mudança, finalmente chegou a hora de abrir as portas do nosso novo cantinho!
+          </p>
+          <p class="handwritten-sign" data-bind="anfitrioes.assinatura">
+            Com todo carinho, Daniel &amp; Núbia
+          </p>
+        </div>
+
+        <!-- Contagem regressiva -->
+        <div class="countdown-wrapper">
+          <p class="countdown-label" id="countdown-label">Contagem regressiva para o nosso encontro</p>
+
+          <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+            <div class="countdown-tile">
+              <span class="countdown-number" id="cd-days">00</span>
+              <span class="countdown-unit">Dias</span>
+            </div>
+            <div class="countdown-tile">
+              <span class="countdown-number" id="cd-hours">00</span>
+              <span class="countdown-unit">Horas</span>
+            </div>
+            <div class="countdown-tile">
+              <span class="countdown-number" id="cd-minutes">00</span>
+              <span class="countdown-unit">Minutos</span>
+            </div>
+            <div class="countdown-tile">
+              <span class="countdown-number" id="cd-seconds">00</span>
+              <span class="countdown-unit">Segundos</span>
+            </div>
+          </div>
+
+          <div class="countdown-done" id="countdown-done" hidden>
+            <p class="countdown-done-title">Chegou o grande dia!</p>
+            <p class="countdown-done-sub">O café já está passado e a porta está aberta esperando vocês.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOCAL & INFORMAÇÕES ==================== -->
+    <section class="section section-sand" id="local">
+      <div class="wave-divider wave-top" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,28 C1180,62 940,6 700,34 C460,62 220,12 0,40 Z" fill="var(--bg-linen)"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Data, Horário e Endereço</span>
+          <h2 class="section-title">Onde e quando vai ser</h2>
+          <p class="section-lead">
+            Anote na agenda e venha sem pressa curtir esse momento especial com a gente.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <!-- Cartão de detalhes -->
+          <article class="rustic-card location-details">
+            <div class="info-list">
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="17" rx="3"/>
+                    <path d="M8 2v4M16 2v4M3 10h18"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="info-heading">Data e Horário</h3>
+                  <p class="info-primary" data-bind="evento.dataTexto">Sábado, 20 de Fevereiro de 2027</p>
+                  <p class="info-secondary" data-bind="evento.horario">A partir das 16h00</p>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/>
+                    <circle cx="12" cy="9.5" r="2.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="info-heading" data-bind="local.nome">Nosso Novo Cantinho</h3>
+                  <p class="info-primary" id="local-endereco-linha1" data-bind="local.enderecoLinha1">
+                    Rua das Palmeiras, 123 — Apto 42
+                  </p>
+                  <p class="info-secondary" data-bind="local.bairroCidade">
+                    Jardim das Flores • São Paulo - SP
+                  </p>
+                  <p class="info-note" id="local-referencia" data-bind="local.pontoReferencia"></p>
+                  <p class="privacy-badge" id="local-privacidade" hidden>
+                    Por segurança, enviaremos o número exato pelo WhatsApp assim que você confirmar sua presença!
+                  </p>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8h1a4 4 0 010 8h-1"/>
+                    <path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+                    <path d="M6 2v3M10 2v3M14 2v3"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="info-heading">Como vai ser</h3>
+                  <p class="info-secondary" data-bind="evento.oQueVaiTer">
+                    Café passado na hora, comidinhas caseiras, música boa e muita conversa.
+                  </p>
+                  <p class="info-note" data-bind="evento.dicaTraje">
+                    Venha leve e à vontade — o mais importante é celebrar juntinho!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cartão de rotas e agenda -->
+          <article class="rustic-card location-map-card">
+            <div class="map-visual" aria-hidden="true">
+              <svg viewBox="0 0 420 200" class="map-svg" preserveAspectRatio="xMidYMid slice">
+                <rect width="420" height="200" fill="#EAE0CE"/>
+                <path d="M-20 45 Q90 80 180 55 T440 70" fill="none" stroke="#F8F4EC" stroke-width="14" stroke-linecap="round"/>
+                <path d="M40 -10 Q95 100 140 220" fill="none" stroke="#F8F4EC" stroke-width="12" stroke-linecap="round"/>
+                <path d="M265 -10 Q245 100 310 225" fill="none" stroke="#F8F4EC" stroke-width="16" stroke-linecap="round"/>
+                <path d="M-10 155 Q140 125 280 150 T440 130" fill="none" stroke="#F8F4EC" stroke-width="10" stroke-linecap="round"/>
+                <path d="M-20 45 Q90 80 180 55 T440 70" fill="none" stroke="#C9B79C" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <path d="M265 -10 Q245 100 310 225" fill="none" stroke="#C9B79C" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <circle cx="85" cy="110" r="24" fill="#D5E0CF" opacity="0.85"/>
+                <circle cx="350" cy="45" r="30" fill="#D5E0CF" opacity="0.8"/>
+                <!-- Pin central da casinha -->
+                <g transform="translate(210, 98)">
+                  <circle cx="0" cy="24" r="18" fill="#9F4B2F" opacity="0.18"/>
+                  <circle cx="0" cy="24" r="9" fill="#9F4B2F" opacity="0.3"/>
+                  <path d="M0 24 C-16 6 -24 -6 -24 -20 A24 24 0 1 1 24 -20 C24 -6 16 6 0 24 Z" fill="#9F4B2F"/>
+                  <path d="M-10 -20 L0 -29 L10 -20" fill="none" stroke="#FCF9F3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M-7 -21 v9 h14 v-9" fill="none" stroke="#FCF9F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+              <span class="map-pill" data-bind="local.bairroCidade">Jardim das Flores • São Paulo - SP</span>
+            </div>
+
+            <div class="map-actions">
+              <p class="map-actions-title">Toque em um botão abaixo para abrir o caminho:</p>
+              <div class="btn-stack">
+                <a
+                  id="btn-google-maps"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path d="M10 18s5.5-4.9 5.5-9.2a5.5 5.5 0 10-11 0C4.5 13.1 10 18 10 18z"/>
+                    <circle cx="10" cy="8.8" r="2"/>
+                  </svg>
+                  <span>Abrir caminho no Google Maps</span>
+                </a>
+
+                <a
+                  id="btn-waze"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sage"
+                >
+                  <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path d="M3 10l14-6-6 14-2.2-5.8L3 10z" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Abrir caminho no Waze</span>
+                </a>
+
+                <div class="btn-pair">
+                  <button type="button" id="btn-copy-address" class="btn btn-outline">
+                    <span>Copiar endereço</span>
+                  </button>
+
+                  <button type="button" id="btn-add-calendar" class="btn btn-outline">
+                    <span>Salvar na agenda</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="wave-divider wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,32 C280,68 520,4 780,36 C1040,68 1240,14 1440,36 L1440,64 L0,64 Z" fill="var(--bg-linen)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== LISTA DE PRESENTES ==================== -->
+    <section class="section" id="presentes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Sugestões com carinho</span>
+          <h2 class="section-title">Lista de Presentes</h2>
+          <p class="section-lead">
+            Sua presença já enche nossa casa de alegria! Se quiser nos presentear, reunimos algumas ideias abaixo. É só tocar em <strong>"Quero dar este presente"</strong> no item que gostar.
+          </p>
+        </div>
+
+        <div class="gifts-controls">
+          <div class="filter-pills" id="gift-filters" role="tablist" aria-label="Filtrar presentes por categoria"></div>
+
+          <label class="search-field">
+            <span class="sr-only">Procurar presente pelo nome</span>
+            <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8"/>
+              <path d="M13.5 13.5L17 17" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="gift-search" placeholder="Procurar um presente pelo nome..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="gifts-grid" id="gifts-grid"></div>
+
+        <div class="gifts-empty" id="gifts-empty" hidden>
+          <p>Não encontramos nenhum presente com esse nome. Toque no botão abaixo para ver todos os itens novamente.</p>
+          <button type="button" class="btn btn-primary" id="btn-reset-gifts">Mostrar todos os presentes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÁREA PIX ==================== -->
+    <section class="section section-sand" id="pix">
+      <div class="wave-divider wave-top" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,34 C1180,8 940,58 700,28 C460,-2 220,52 0,24 Z" fill="var(--bg-linen)"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Presente prático via Pix</span>
+          <h2 class="section-title">Área Pix</h2>
+          <p class="section-lead">
+            Se preferir nos ajudar com qualquer valor pelo Pix para montarmos nosso cantinho, siga o passo a passo simples abaixo.
+          </p>
+        </div>
+
+        <div class="pix-card rustic-card">
+          <div class="pix-left">
+            <div class="config-notice" id="pix-demo-notice" hidden>
+              <strong>Aviso para os anfitriões:</strong> substitua a chave Pix de exemplo no arquivo <code>config.js</code> antes de compartilhar o convite.
+            </div>
+
+            <!-- Passo a passo super simples para idosos -->
+            <div class="pix-block">
+              <span class="pix-step-label">Jeito mais fácil: copie nossa chave Pix</span>
+              <p class="pix-helper-text">
+                Toque no botão abaixo, abra o aplicativo do seu banco na opção <strong>Pix</strong> e cole a chave.
+              </p>
+
+              <div class="pix-key-box">
+                <div class="pix-key-meta">
+                  <span class="pix-key-type" id="pix-key-type">Chave E-mail</span>
+                  <strong class="pix-key-value" id="pix-key-value">daniel.nubia@exemplo.com</strong>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-copy-pix-key">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <rect x="7" y="7" width="9" height="10" rx="2"/>
+                    <path d="M13 7V5a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h2"/>
+                  </svg>
+                  <span>Copiar Chave Pix</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pix-block">
+              <span class="pix-step-label">Ou escolha um valor para o código (QR Code)</span>
+              <div class="pix-amounts" id="pix-amounts"></div>
+
+              <div class="pix-custom-row">
+                <label for="pix-custom-input" class="pix-custom-label">Ou digite outro valor:</label>
+                <div class="currency-input-wrap">
+                  <span class="currency-prefix">R$</span>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="pix-custom-input"
+                    placeholder="0,00"
+                    aria-label="Outro valor em reais"
+                  />
+                </div>
+              </div>
+
+              <div class="pix-actions">
+                <button type="button" class="btn btn-sage" id="btn-copy-pix-code">
+                  <span>Copiar Pix Copia e Cola</span>
+                </button>
+                <a href="#" id="btn-pix-whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  Avisar no WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pix-right">
+            <div class="qr-frame">
+              <div class="qr-badge" id="pix-selected-badge">Valor livre</div>
+              <div class="qr-box" id="pix-qr-container" aria-label="QR Code Pix"></div>
+              <p class="qr-recipient" id="pix-recipient-label">Daniel e Nubia • SAO PAULO</p>
+              <p class="qr-hint">Se estiver vendo em outro aparelho, aponte a câmera do app do banco para este código</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-divider wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,36 C260,6 540,62 820,30 C1100,-2 1280,52 1440,28 L1440,64 L0,64 Z" fill="var(--bg-linen)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== ÁLBUM DE FOTOS DO CASAL ==================== -->
+    <section class="section" id="album">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Nubia &amp; Daniel</span>
+          <h2 class="section-title">Nosso Álbum de Fotos</h2>
+          <p class="section-lead">
+            Alguns registros especiais da nossa caminhada até a casa nova. <strong>Toque em qualquer foto para ver maior na tela!</strong>
+          </p>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONFIRMAÇÃO VIA WHATSAPP ==================== -->
+    <section class="section section-sand section-rsvp" id="confirmar">
+      <div class="wave-divider wave-top" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,30 C1180,62 920,10 680,38 C440,66 200,14 0,42 Z" fill="var(--bg-linen)"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="rsvp-card rustic-card">
+          <div class="rsvp-inner-border">
+            <div class="section-header rsvp-header">
+              <span class="section-eyebrow">Confirme sua presença</span>
+              <h2 class="section-title">Vamos celebrar juntinhos?</h2>
+              <p class="section-lead">
+                Preencha seu nome abaixo e toque no botão verde para enviar sua resposta pelo WhatsApp até
+                <strong data-bind="evento.dataLimiteConfirmacao">10 de Fevereiro</strong>.
+              </p>
+            </div>
+
+            <div class="config-notice" id="wa-demo-notice" hidden>
+              <strong>Aviso para os anfitriões:</strong> atualize o número de WhatsApp no arquivo <code>config.js</code> antes de enviar o link para os convidados.
+            </div>
+
+            <form class="rsvp-form" id="rsvp-form" novalidate>
+              <div class="form-group">
+                <label for="rsvp-name" class="form-label">1. Escreva seu nome completo *</label>
+                <input
+                  type="text"
+                  id="rsvp-name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Exemplo: Maria Clara Silva"
+                  required
+                  autocomplete="name"
+                />
+                <span class="field-error" id="rsvp-name-error" hidden>
+                  Por favor, escreva seu nome acima antes de enviar.
+                </span>
+              </div>
+
+              <fieldset class="form-group attendance-fieldset">
+                <legend class="form-label">2. Você vai poder ir?</legend>
+                <div class="attendance-options">
+                  <label class="attendance-option">
+                    <input type="radio" name="attending" value="sim" checked />
+                    <span class="attendance-box">
+                      <span class="attendance-check" aria-hidden="true"></span>
+                      <span class="attendance-copy">
+                        <span class="attendance-title">Sim, vou com certeza!</span>
+                        <span class="attendance-sub">Estarei lá para conhecer a casa nova</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="attendance-option">
+                    <input type="radio" name="attending" value="nao" />
+                    <span class="attendance-box">
+                      <span class="attendance-check" aria-hidden="true"></span>
+                      <span class="attendance-copy">
+                        <span class="attendance-title">Não vou poder ir</span>
+                        <span class="attendance-sub">Mas mando meu carinho à distância</span>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="rsvp-guests-section" id="rsvp-guests-section">
+                <div class="form-group">
+                  <label class="form-label" for="rsvp-count-display">3. Quantas pessoas vão com você (incluindo você)?</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" id="stepper-dec" aria-label="Diminuir quantidade de pessoas">
+                      − Menos
+                    </button>
+                    <output class="stepper-value" id="rsvp-count-display">1 pessoa</output>
+                    <button type="button" class="stepper-btn" id="stepper-inc" aria-label="Aumentar quantidade de pessoas">
+                      + Mais
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group" id="rsvp-companions-group" hidden>
+                  <label for="rsvp-companions" class="form-label">Quem vai com você? (opcional)</label>
+                  <input
+                    type="text"
+                    id="rsvp-companions"
+                    name="companions"
+                    class="form-input"
+                    placeholder="Exemplo: João e Sofia"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="rsvp-message" class="form-label">Quer deixar um recadinho? (opcional)</label>
+                <textarea
+                  id="rsvp-message"
+                  name="message"
+                  rows="3"
+                  class="form-input"
+                  placeholder="Pode escrever uma mensagem de carinho ou avisar qualquer detalhe..."
+                ></textarea>
+              </div>
+
+              <!-- Prévia da mensagem -->
+              <div class="wa-preview">
+                <span class="wa-preview-label">Veja como a mensagem vai aparecer no seu WhatsApp:</span>
+                <p class="wa-preview-text" id="wa-preview-text"></p>
+              </div>
+
+              <div class="rsvp-actions">
+                <button type="submit" class="btn btn-whatsapp btn-lg">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.8 14.08c-.25.7-1.45 1.34-2.01 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.41-.25.69-.15.28.1 1.77.84 2.07.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/>
+                  </svg>
+                  <span>Enviar Confirmação pelo WhatsApp</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="btn-copy-rsvp">
+                  Copiar texto
+                </button>
+              </div>
+            </form>
+
+            <!-- Opção direta para quem prefere só chamar no WhatsApp sem preencher formulário -->
+            <div class="direct-help-box">
+              <p>Prefere mandar um áudio ou conversar direto com a gente sem preencher nada?</p>
+              <a href="#" id="btn-direct-whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Falar direto no WhatsApp com Daniel &amp; Núbia
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="botanical-divider footer-ornament" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 36 22" width="30" height="18" fill="none">
+          <path d="M4 17c6-9 13-12 14-12s8 3 14 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M18 5v14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span></span>
+      </div>
+      <p class="footer-names" id="secret-admin-trigger" data-bind="anfitrioes.nomes">Nubia &amp; Daniel</p>
+      <p class="footer-note">Sua presença tornará nosso momento ainda mais especial!</p>
+      <a href="#inicio" class="btn btn-outline btn-sm footer-top-btn">↑ Voltar para o início</a>
+    </div>
+  </footer>
+
+  <!-- ==================== BARRA INFERIOR FIXA NO CELULAR (NAVEGAÇÃO FÁCIL PARA IDOSOS) ==================== -->
+  <nav class="mobile-bottom-bar" aria-label="Atalhos rápidos no celular">
+    <a href="#inicio" class="bottom-tab" data-section="inicio">
+      <svg viewBox="0 0 20 20" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 10l7-6 7 6M5.5 8.5V16a1 1 0 001 1h7a1 1 0 001-1V8.5"/>
+      </svg>
+      <span>Início</span>
+    </a>
+    <a href="#local" class="bottom-tab" data-section="local">
+      <svg viewBox="0 0 20 20" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M10 18s5.5-4.9 5.5-9.2a5.5 5.5 0 10-11 0C4.5 13.1 10 18 10 18z"/>
+        <circle cx="10" cy="8.8" r="2"/>
+      </svg>
+      <span>Local</span>
+    </a>
+    <a href="#presentes" class="bottom-tab" data-section="presentes">
+      <svg viewBox="0 0 20 20" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="8" width="14" height="9" rx="1.5"/>
+        <path d="M2.5 5.5h15v2.5h-15zM10 5.5V17"/>
+      </svg>
+      <span>Presentes</span>
+    </a>
+    <a href="#pix" class="bottom-tab" data-section="pix">
+      <svg viewBox="0 0 20 20" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="5.5" height="5.5" rx="1"/>
+        <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/>
+        <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/>
+        <path d="M11.5 11.5h2v2h-2zM15 11.5h2V17h-5.5v-2H15z"/>
+      </svg>
+      <span>Pix</span>
+    </a>
+    <a href="#confirmar" class="bottom-tab bottom-tab-cta" data-section="confirmar">
+      <svg viewBox="0 0 20 20" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Confirmar</span>
+    </a>
+  </nav>
+
+  <!-- ==================== MODAL DE PRESENTE ==================== -->
+  <div class="modal-backdrop" id="gift-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+    <div class="modal-panel rustic-card">
+      <button type="button" class="modal-close" id="gift-modal-close" aria-label="Fechar janela">
+        Fechar ✕
+      </button>
+      <div class="gift-modal-photo-wrap" id="gift-modal-photo-wrap" hidden>
+        <img src="" alt="" id="gift-modal-photo" />
+      </div>
+      <div class="gift-modal-icon" id="gift-modal-icon" aria-hidden="true"></div>
+      <span class="gift-modal-cat" id="gift-modal-cat">Cozinha</span>
+      <h3 class="gift-modal-title" id="gift-modal-title">Nome do Presente</h3>
+      <p class="gift-modal-desc" id="gift-modal-desc"></p>
+      <p class="gift-modal-price" id="gift-modal-price"></p>
+
+      <div class="gift-modal-actions">
+        <a href="#" id="gift-modal-store" target="_blank" rel="noopener noreferrer" class="btn btn-primary" hidden>
+          Ver produto na loja ↗
+        </a>
+        <a href="#" id="gift-modal-wa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          Avisar no WhatsApp que vou dar este
+        </a>
+        <button type="button" id="gift-modal-pix" class="btn btn-outline">
+          Presentear este valor via Pix
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX DO ÁLBUM ==================== -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar foto ampliada">
+      Fechar ✕
+    </button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img" />
+      <figcaption class="lightbox-caption">
+        <span class="lightbox-tag" id="lightbox-tag"></span>
+        <span class="lightbox-text" id="lightbox-text"></span>
+      </figcaption>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightbox-prev">← Foto anterior</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next">Próxima foto →</button>
+      </div>
+    </figure>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="assets/js/pix-qr.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
